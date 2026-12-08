@@ -147,3 +147,11 @@ footer .fict{margin:1rem 0 0;text-align:center}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero .lead{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero .lead{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(12px)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{header.top,.tt,.pn,.toc,.srv,.btn,footer nav{display:none!important}body,.band,footer{background:#fff;color:#000}h1,h2,h3,strong{color:#000}}
+
+/* Bandeau de consentement (mesure d'audience) */
+.cc{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:10;max-width:760px;margin:auto;background:var(--deep);border:1px solid var(--hl2);border-top:2px solid var(--gold);padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;box-shadow:0 12px 40px rgba(0,0,0,.45);font-size:1rem;line-height:1.5}
+.cc-in{flex:1 1 320px}.cc p{margin:0}.cc-h{font:400 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem!important}
+.cc-b{display:flex;gap:.6rem;flex:0 0 auto}.cc .btn{margin:0;min-height:44px;padding:0 1.4rem}
+@media(max-width:600px){.cc{left:.5rem;right:.5rem;bottom:.5rem}.cc-b{flex:1 1 100%}.cc .btn{flex:1}}
+.lk{background:none;border:0;padding:0;cursor:pointer;color:var(--muted);font:400 .75rem/2.6 var(--mono);letter-spacing:.14em;text-transform:uppercase}.lk:hover{color:var(--ink)}
+@media print{.cc{display:none!important}}
