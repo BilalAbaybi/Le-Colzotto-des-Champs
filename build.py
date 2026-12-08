@@ -117,15 +117,11 @@ QUIZ = [
 def icon(name, cls="i"):
     return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#{name}"/></svg>'
 
-BRAND_MARK = ('<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="#2E4A36"/>'
-              '<circle cx="20" cy="20" r="14.5" fill="none" stroke="#E8C443" stroke-width="1.2" opacity=".55"/>'
-              '<path d="M20 31V12" stroke="#E8C443" stroke-width="1.6" stroke-linecap="round"/>'
-              '<g fill="#E8C443"><path d="M20 14c0-2.6 1.6-4.4 3.6-4.8-.1 2.6-1.5 4.3-3.6 4.8Z"/><path d="M20 14c0-2.6-1.6-4.4-3.6-4.8.1 2.6 1.5 4.3 3.6 4.8Z"/>'
-              '<path d="M20 19.5c0-2.5 1.7-4.3 4-4.7-.2 2.6-1.7 4.3-4 4.7Z"/><path d="M20 19.5c0-2.5-1.7-4.3-4-4.7.2 2.6 1.7 4.3 4 4.7Z"/>'
-              '<path d="M20 25c0-2.5 1.7-4.3 4-4.7-.2 2.6-1.7 4.3-4 4.7Z"/><path d="M20 25c0-2.5-1.7-4.3-4-4.7.2 2.6 1.7 4.3 4 4.7Z"/></g></svg>')
+BRAND_MARK = ('<picture><source type="image/webp" srcset="/assets/img/logo-mark.webp">'
+              '<img src="/assets/img/logo-mark.png" alt="" width="128" height="128" decoding="async"></picture>')
 
 def brand():
-    return f'<a class="brand" href="/" aria-label="{SITE}, retour à l’accueil">{BRAND_MARK}<span class="brand__name"><b>Le Colzotto</b><small>des Champs</small></span></a>'
+    return f'<a class="brand" href="/" aria-label="{SITE}, retour à l’accueil">{BRAND_MARK}<span class="brand__name"><b>Le colzotto</b><em>des champs</em></span></a>'
 
 IMAGES = {  # nom : (largeurs disponibles, largeur, hauteur)
     "hero-colzotto-des-champs": ([640, 1024, 1600, 2048], 2048, 1529),
@@ -244,7 +240,7 @@ def graph(slug, meta):
          "description": "Le colzotto des champs : un plat imaginaire de blé crémeux façon risotto, inspiré de la Beauce.",
          "inLanguage": "fr-FR", "publisher": {"@id": BASE + "/#org"}},
         {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
-         "logo": {"@type": "ImageObject", "url": BASE + "/assets/img/icon-512.png", "width": 512, "height": 512},
+         "logo": {"@type": "ImageObject", "url": BASE + "/assets/img/logo-colzotto-des-champs.jpg", "width": 800, "height": 597, "caption": "Le colzotto des champs, une idée née entre blé et colza"},
          "sameAs": [INSTAGRAM], "founder": {"@type": "Person", "name": AUTHOR}},
     ]
     page = {"@type": "FAQPage" if slug == "faq" else "WebPage", "@id": u + "#webpage", "url": u, "name": meta["title"],
@@ -289,7 +285,7 @@ def head(slug, meta):
 <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={MODIFIED}">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F6F1E7"><meta name="author" content="{AUTHOR}">
 <meta property="og:type" content="{"website" if slug == "index" else "article"}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(meta["title"])}"><meta property="og:description" content="{esc(meta["desc"])}"><meta property="og:url" content="{u}">
@@ -333,7 +329,7 @@ def build():
 <title>Page introuvable | {SITE}</title><meta name="robots" content="noindex">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={MODIFIED}"><script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#F6F1E7"></head>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><meta name="theme-color" content="#F6F1E7"></head>
 <body>{header("404")}<main id="contenu">{e404}</main>{footer()}{SCRIPTS}</body></html>
 ''')
     # Anciennes adresses : redirection vers la nouvelle page

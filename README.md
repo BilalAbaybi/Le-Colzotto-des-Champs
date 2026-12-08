@@ -47,7 +47,8 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 | `sitemap.xml`, `robots.txt` | Pour les moteurs de recherche |
 | `404.html` | Page d'erreur (servie automatiquement par GitHub Pages) |
 | `.nojekyll` | Désactive Jekyll : déploiement plus rapide, fichiers servis tels quels |
-| `favicon.svg`, `apple-touch-icon.png`, `site.webmanifest` | Icônes et appli installable |
+| `favicon.ico`, `favicon-96.png`, `apple-touch-icon.png`, `site.webmanifest` | Icônes (tirées du logo) et appli installable |
+| `assets/img/logo-*` | Logo officiel : pastille de l'en-tête et version complète (Schema.org) |
 
 ## Règles à respecter quand on modifie le site
 
