@@ -38,7 +38,7 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 |---|---|
 | `build.py`, `src/pages/` | Générateur et contenu source des pages |
 | `*.html` | Pages générées : `/recette` sert `recette.html` (URLs propres de GitHub Pages) |
-| `assets/style.css` | Design system unique (couleurs, typographie, composants) |
+| `assets/style.css` | Design system unique (couleurs, typographie, composants). Minifié et intégré dans chaque page au build : relancer `python build.py` après chaque modification |
 | `assets/fonts/` | Polices auto-hébergées Instrument Serif et Figtree (licence OFL) |
 | `assets/icons.svg` | Icônes du site |
 | `assets/consent.js` | Bandeau cookies et Google Analytics (après consentement) |

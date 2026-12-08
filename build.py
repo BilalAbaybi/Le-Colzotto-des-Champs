@@ -140,7 +140,7 @@ def brand():
     return f'<a class="brand" href="/" aria-label="{SITE}, retour à l’accueil">{BRAND_MARK}<span class="brand__name"><b>Le colzotto</b><em>des champs</em></span></a>'
 
 IMAGES = {  # nom : (largeurs disponibles, largeur, hauteur)
-    "hero-colzotto-des-champs": ([640, 1024, 1600, 2048], 2048, 1529),
+    "hero-colzotto-des-champs": ([640, 800, 1024, 1600, 2048], 2048, 1529),
 }
 DEFAULT_IMG = ([480, 800, 1200, 1600], 1600, 900)
 
@@ -295,6 +295,16 @@ def graph(slug, meta):
                   "isPartOf": {"@id": u + "#webpage"}, "mainEntityOfPage": {"@id": u + "#webpage"}})
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
 
+def minify_css(css):
+    """Minifie le CSS (commentaires, espaces) pour l’intégrer dans chaque page."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{}:;,>~])\s*", r"\1", css)   # « + » gardé : calc() exige ses espaces
+    return css.replace(";}", "}").strip()
+
+# CSS intégré dans le <head> : aucune requête bloquante avant le premier affichage
+CSS = minify_css(open(os.path.join(ROOT, "assets", "style.css"), encoding="utf-8").read())
+
 def head(slug, meta):
     robots = "noindex,follow" if meta.get("noindex") else "index,follow,max-image-preview:large,max-snippet:-1"
     u = url(slug)
@@ -304,9 +314,7 @@ def head(slug, meta):
 <meta name="description" content="{esc(meta["desc"])}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{u}">
-<link rel="preload" href="/assets/fonts/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v={MODIFIED}">
+<style>{CSS}</style>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F6F1E7"><meta name="author" content="{AUTHOR}">
@@ -350,8 +358,7 @@ def build():
     write("404.html", f'''<!DOCTYPE html>
 <html lang="fr-FR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page introuvable | {SITE}</title><meta name="robots" content="noindex">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v={MODIFIED}"><script>document.documentElement.classList.add("js")</script>
+<style>{CSS}</style><script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><meta name="theme-color" content="#F6F1E7"></head>
 <body>{header("404")}<main id="contenu">{e404}</main>{footer()}{SCRIPTS}</body></html>
 ''')
