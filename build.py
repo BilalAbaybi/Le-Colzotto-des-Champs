@@ -41,6 +41,18 @@ PAGES = {
     "faq": dict(title="FAQ du colzotto des champs : toutes les réponses",
                 desc="Questions fréquentes sur le colzotto des champs : définition, ingrédients, préparation, gluten, végétarien, lien avec la Beauce, origine du nom et projet.",
                 label="FAQ", prev="jeu"),
+    "risotto-de-ble": dict(title="Risotto de blé : quel blé choisir, cuisson et astuces",
+                           desc="Comment faire un risotto de blé : quel blé choisir, quantité de bouillon, temps de cuisson, méthode en 5 étapes et astuces pour une texture crémeuse.",
+                           label="Risotto de blé", prev="recette", next="huile-de-colza", guide=True,
+                           headline="Risotto de blé : la méthode pas à pas"),
+    "huile-de-colza": dict(title="Cuisiner avec l’huile de colza : cuisson, goût, idées",
+                           desc="Huile de colza vierge ou raffinée, peut-on la chauffer, quel goût, idées d’utilisation, oméga-3 et conservation : le guide pour bien cuisiner avec.",
+                           label="L’huile de colza", prev="risotto-de-ble", next="variantes", guide=True,
+                           headline="Cuisiner avec l’huile de colza"),
+    "variantes": dict(title="Colzotto sans gluten, vegan : variantes et substitutions",
+                      desc="Adapter le colzotto : version sans gluten, vegan, sans champignons ou sans vin, idées de saison et restes, avec un tableau des substitutions.",
+                      label="Variantes", prev="huile-de-colza", next="faq", guide=True,
+                      headline="Variantes et substitutions du colzotto"),
     "mentions-legales": dict(title="Mentions légales | Le colzotto des champs",
                              desc="Mentions légales du site Le colzotto des champs : éditeur, hébergeur, cookies et mesure d’audience, crédits des images.",
                              label="Mentions légales"),
@@ -48,6 +60,7 @@ PAGES = {
                    desc="Page parodique : l’Édition Hypersport du colzotto des champs, un partenariat imaginaire avec l’automobile de luxe. Aucun lien réel avec la marque citée.",
                    label="Édition Hypersport", noindex=True),
 }
+GUIDE_IMAGES = {"risotto-de-ble": "cuisson-ble-sauteuse-1600", "huile-de-colza": "champ-colza-fleurs-1600", "variantes": "ingredients-colzotto-1600"}
 NAV = [("decouvrir", "Le concept"), ("recette", "La recette"), ("beauce", "La Beauce"), ("jeu", "Quiz"), ("faq", "FAQ")]
 REDIRECTS = {"le-plat": "decouvrir", "atelier": "recette", "carnet": "index"}  # anciennes URLs
 
@@ -89,9 +102,9 @@ FAQ = [
         ("Comment préparer un colzotto ?", "Faites revenir les oignons, enrobez le blé, ajoutez le bouillon louche par louche pendant environ 20 minutes, incorporez les champignons poêlés, puis finissez avec l’huile de colza. Les étapes détaillées sont dans la recette complète."),
         ("Combien de temps faut-il pour préparer un colzotto ?", "Comptez environ 40 minutes pour 4 personnes : 15 minutes de préparation et 25 minutes de cuisson."),
         ("Le colzotto est-il végétarien ?", "Oui, la recette de base ne contient ni viande ni poisson, à condition d’utiliser un bouillon de légumes."),
-        ("Le colzotto contient-il du gluten ?", "Oui. Le blé contient du gluten, donc ce plat ne convient pas aux personnes cœliaques ou intolérantes au gluten."),
-        ("Peut-on remplacer le blé par du riz ?", "On peut cuisiner un risotto avec du riz, mais ce ne serait plus un colzotto : le blé est l’ingrédient qui lie le plat à la Beauce."),
-        ("Quelle huile de colza choisir ?", "Choisissez une huile de colza alimentaire, de préférence vierge, et ajoutez-la surtout en fin de préparation pour préserver son goût."),
+        ("Le colzotto contient-il du gluten ?", "Oui. Le blé contient du gluten, donc ce plat ne convient pas aux personnes cœliaques ou intolérantes au gluten. Des variantes sans gluten existent, avec du riz ou du sarrasin."),
+        ("Peut-on remplacer le blé par du riz ?", "On peut cuisiner un risotto avec du riz, mais ce ne serait plus un colzotto : le blé est l’ingrédient qui lie le plat à la Beauce. D’autres céréales sont proposées dans les variantes."),
+        ("Quelle huile de colza choisir ?", "Choisissez une huile de colza alimentaire, de préférence vierge, et ajoutez-la surtout en fin de préparation pour préserver son goût. Plus de détails dans le guide de l’huile de colza."),
     ]),
     ("Le projet", [
         ("Qui a créé le colzotto des champs ?", "C’est une création pédagogique. L’éditeur du site est indiqué dans les mentions légales."),
@@ -100,7 +113,10 @@ FAQ = [
 ]
 FAQ_LINKS = {"Comment préparer un colzotto ?": ("la recette complète", "/recette"),
              "Qui a créé le colzotto des champs ?": ("les mentions légales", "/mentions-legales"),
-             "Y a-t-il un jeu sur le colzotto ?": ("un quiz vrai ou faux", "/jeu")}
+             "Y a-t-il un jeu sur le colzotto ?": ("un quiz vrai ou faux", "/jeu"),
+             "Le colzotto contient-il du gluten ?": ("variantes sans gluten", "/variantes"),
+             "Quelle huile de colza choisir ?": ("guide de l’huile de colza", "/huile-de-colza"),
+             "Peut-on remplacer le blé par du riz ?": ("variantes", "/variantes")}
 QUIZ = [
     ("f", "Le colzotto des champs est une spécialité traditionnelle de la Beauce.", "C’est une création fictive, imaginée pour un projet pédagogique."),
     ("v", "Le mot « colzotto » associe « colza » et « risotto ».", "C’est un mot-valise qui rappelle l’huile de colza et la cuisson façon risotto."),
@@ -228,6 +244,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="container"><div class="footer-grid">
 <div>{brand()}<p>Un blé crémeux façon risotto, aux champignons, oignons et huile de colza. Une recette imaginaire inspirée des plaines de la Beauce.</p></div>
 <div><p class="footer-title">Explorer</p><ul>{explore}</ul></div>
+<div><p class="footer-title">Guides</p><ul><li><a href="/risotto-de-ble">Risotto de blé</a></li><li><a href="/huile-de-colza">Cuisiner l’huile de colza</a></li><li><a href="/variantes">Variantes et substitutions</a></li></ul></div>
 <div><p class="footer-title">Aller plus loin</p><ul><li><a href="/jeu">Le quiz</a></li><li><a href="/faq">Questions fréquentes</a></li><li><a href="/collab">Édition Hypersport (parodie)</a></li></ul></div>
 <div><p class="footer-title">Informations</p><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><button class="link-btn" type="button" data-cookies>Gérer les cookies</button></li><li><a class="social" href="{INSTAGRAM}" target="_blank" rel="me noopener">{icon("instagram")} Instagram</a></li></ul></div>
 </div><div class="footer-bottom"><p>© 2026 {SITE} · Projet pédagogique : le colzotto est une création culinaire imaginaire.</p><p>Mis à jour le <time datetime="{MODIFIED}">{MODIFIED_FR}</time></p></div></div></footer>
@@ -257,6 +274,12 @@ def graph(slug, meta):
     if slug == "faq":
         page["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, items in FAQ for q, a in items]
     g.insert(2, page)
+    if meta.get("guide"):
+        g.append({"@type": "Article", "@id": u + "#article", "headline": meta["headline"], "description": meta["desc"],
+                  "image": [f"{BASE}/assets/img/{GUIDE_IMAGES[slug]}.jpg"], "inLanguage": "fr-FR",
+                  "author": {"@type": "Person", "name": AUTHOR}, "publisher": {"@id": BASE + "/#org"},
+                  "datePublished": MODIFIED, "dateModified": MODIFIED,
+                  "isPartOf": {"@id": u + "#webpage"}, "mainEntityOfPage": {"@id": u + "#webpage"}})
     if slug == "recette":
         g.append({"@type": "Recipe", "@id": u + "#recipe", "name": "Colzotto des champs",
                   "description": "Blé crémeux cuit façon risotto, aux champignons, oignons et huile de colza. Recette d’un plat imaginaire inspiré de la Beauce.",
@@ -341,7 +364,7 @@ def build():
 <body><p>Cette page a été déplacée : <a href="{path(new)}">{esc(PAGES[new]["label"])}</a>.</p></body></html>
 ''')
     # Sitemap
-    images = {"index": "hero-colzotto-des-champs-1600", "recette": "colzotto-des-champs-16x9", "decouvrir": "colzotto-gros-plan-1600", "beauce": "champ-colza-fleurs-1600"}
+    images = {"index": "hero-colzotto-des-champs-1600", "recette": "colzotto-des-champs-16x9", "decouvrir": "colzotto-gros-plan-1600", "beauce": "champ-colza-fleurs-1600", **GUIDE_IMAGES}
     rows = []
     for slug, meta in PAGES.items():
         if meta.get("noindex"): continue
