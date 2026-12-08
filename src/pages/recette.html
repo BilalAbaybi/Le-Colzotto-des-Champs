@@ -1,0 +1,86 @@
+<section class="page-hero">
+  <div class="container">
+    {{breadcrumb}}
+    <div class="page-hero__grid">
+      <div>
+        <p class="eyebrow">Plat principal · Végétarien</p>
+        <h1>Recette du colzotto <em>des champs</em></h1>
+        <p class="lead">Un blé crémeux façon risotto, aux champignons, oignons et huile de colza. Une recette pensée pour être réellement cuisinée, même si le plat est fictif.</p>
+        <ul class="meta" aria-label="Informations pratiques">
+          <li>{{icon users}} <span><span data-servings-label>{{servings}}</span> personnes</span></li>
+          <li>{{icon clock}} Préparation 15 min</li>
+          <li>{{icon pan}} Cuisson 25 min</li>
+          <li>{{icon leaf}} Végétarien</li>
+        </ul>
+      </div>
+      <figure class="media media--4x3">{{img name="hero-colzotto-des-champs" alt="Assiette de colzotto des champs prête à servir, blé crémeux et champignons" sizes="(min-width:1240px) 520px, (min-width:960px) 44vw, 100vw" eager}}</figure>
+    </div>
+    <div class="notice">{{icon info}}<p><strong>À savoir :</strong> le colzotto des champs est une création culinaire imaginaire, conçue pour un projet pédagogique. Ce n’est pas une spécialité traditionnelle de la Beauce.</p></div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-label="Recette">
+  <div class="container recipe-layout">
+    <aside class="ingredients" aria-labelledby="ingredients">
+      <h2 id="ingredients">Ingrédients</h2>
+      <div class="servings" role="group" aria-label="Nombre de personnes">
+        <span class="servings__label">Personnes</span>
+        <div class="servings__ctrl">
+          <button type="button" data-servings="-1" aria-label="Une personne de moins">{{icon minus}}</button>
+          <output id="servings-out" aria-live="polite">{{servings}}</output>
+          <button type="button" data-servings="1" aria-label="Une personne de plus">{{icon plus}}</button>
+        </div>
+      </div>
+      {{ingredients}}
+      <p class="caption"><strong>Ustensiles :</strong> sauteuse large, poêle, louche, casserole.</p>
+      <div class="actions no-print">
+        <button class="btn btn--sm btn--ghost" type="button" data-print>{{icon print}} Imprimer</button>
+        <button class="btn btn--sm btn--ghost" type="button" data-reset>{{icon refresh}} Réinitialiser</button>
+      </div>
+    </aside>
+
+    <div>
+      <h2 id="etapes" class="mb-lg">Les étapes</h2>
+      {{steps}}
+      <figure class="fig"><div class="media media--16x9">{{img name="cuisson-ble-sauteuse" alt="Blé en cours de cuisson dans une sauteuse sur le feu, remué avec une cuillère en bois" sizes="(min-width:1240px) 740px, (min-width:1000px) 58vw, 100vw"}}</div><figcaption>Le blé cuit lentement, le bouillon ajouté louche par louche.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Réussir son colzotto</p>
+      <h2 id="conseils">Conseils <em>de cuisson</em></h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="card reveal"><div class="card__icon">{{icon timer}}</div><h3>Le bouillon toujours chaud</h3><p>Gardez le bouillon chaud pour ne pas casser la cuisson.</p></article>
+      <article class="card reveal" style="--d:.06s"><div class="card__icon">{{icon wheat}}</div><h3>Un blé légèrement ferme</h3><p>Goûtez le blé avant la fin : il doit rester légèrement ferme.</p></article>
+      <article class="card reveal" style="--d:.12s"><div class="card__icon">{{icon drop}}</div><h3>L’huile en finition</h3><p>L’huile de colza ne doit pas cuire fortement : ajoutez-la surtout en fin de recette.</p></article>
+    </div>
+
+    <div class="split split--top mt-section">
+      <div class="prose reveal">
+        <h2 id="pourquoi-du-ble-precuit">Pourquoi du blé précuit ?</h2>
+        <p>Il cuit plus vite qu’un blé cru, ce qui rend la recette accessible en semaine. Suivez le temps indiqué sur l’emballage, car il varie selon les marques.</p>
+        <h2 id="accompagnements-et-conservation">Accompagnements et conservation</h2>
+        <p>Une salade verte ou des légumes rôtis s’associent bien au plat. Les restes se gardent environ deux jours au réfrigérateur, dans une boîte fermée. Réchauffez-les avec un peu de bouillon pour retrouver le crémeux.</p>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <h2 id="variantes-imaginaires" class="h2-sm mb-lg">Variantes imaginaires</h2>
+        <div class="stack">
+          <div class="card"><h3>Version d’automne</h3><p>Ajoutez des champignons des bois.</p></div>
+          <div class="card"><h3>Version végétale</h3><p>Remplacez le vin par un trait de jus de citron.</p></div>
+          <div class="card"><h3>Version croquante</h3><p>Parsemez de noisettes grillées.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="lead reveal prose">Pour comprendre l’origine de l’idée, lisez <a href="/decouvrir">le concept du colzotto</a> ou la page sur <a href="/beauce">la Beauce</a>. Une question sur le gluten ou les substitutions ? Tout est dans <a href="/faq">la FAQ</a>.</p>
+    {{pager}}
+  </div>
+</section>

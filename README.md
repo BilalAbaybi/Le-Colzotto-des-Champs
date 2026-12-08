@@ -1,6 +1,17 @@
 # Le Colzotto des Champs
 
-Site statique (HTML + CSS + un petit JS), sans dépendance ni étape de build : prêt pour **GitHub Pages**.
+Site statique (HTML + CSS + un peu de JS), prêt pour **GitHub Pages**. Les pages sont générées par `build.py` (Python 3.8+, aucune dépendance).
+
+## Modifier le site
+
+1. Modifier le contenu dans `src/pages/<page>.html` (ou la recette, la FAQ, le quiz et les titres/descriptions en haut de `build.py`).
+2. Lancer :
+   ```powershell
+   python build.py
+   ```
+3. Les fichiers `*.html` à la racine, `404.html` et `sitemap.xml` sont régénérés : **ne pas les modifier à la main**.
+
+Dans `src/pages`, quelques balises sont remplacées au build : `{{img name="…" alt="…"}}` (image responsive AVIF/WebP/JPG), `{{icon nom}}` (icône de `assets/icons.svg`), `{{breadcrumb}}`, `{{pager}}`, `{{ingredients}}`, `{{steps}}`, `{{faq}}`, `{{quiz}}`.
 
 ## Mettre en ligne sur GitHub Pages
 
@@ -25,9 +36,13 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 
 | Fichier | Rôle |
 |---|---|
-| `*.html` | Une page par URL : `/recette` sert `recette.html` (URLs propres de GitHub Pages) |
-| `assets/style.css` | Feuille de style unique pour tout le site |
-| `assets/site.js` | Menu mobile, calcul des portions, minuteur, quiz |
+| `build.py`, `src/pages/` | Générateur et contenu source des pages |
+| `*.html` | Pages générées : `/recette` sert `recette.html` (URLs propres de GitHub Pages) |
+| `assets/style.css` | Design system unique (couleurs, typographie, composants) |
+| `assets/fonts/` | Polices auto-hébergées Instrument Serif et Figtree (licence OFL) |
+| `assets/icons.svg` | Icônes du site |
+| `assets/consent.js` | Bandeau cookies et Google Analytics (après consentement) |
+| `assets/site.js` | Menu mobile, animations, sommaire, portions, minuteurs, quiz |
 | `assets/img/` | Photos en AVIF, WebP et JPG, en 4 largeurs chacune |
 | `sitemap.xml`, `robots.txt` | Pour les moteurs de recherche |
 | `404.html` | Page d'erreur (servie automatiquement par GitHub Pages) |
@@ -37,10 +52,10 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 ## Règles à respecter quand on modifie le site
 
 - **Liens internes** : toujours `/recette`, jamais `recette.html` (une seule URL par page = pas de contenu dupliqué).
-- **Nouvelle page** : copier une page existante, changer `<title>` (≤ 60 caractères), `meta description` (≤ 155), `canonical`, `og:url`, le JSON-LD, puis l'ajouter au `sitemap.xml` et aux menus.
+- **Nouvelle page** : créer `src/pages/ma-page.html`, ajouter une entrée dans `PAGES` (titre ≤ 60 caractères, description ≤ 155) et, si besoin, dans `NAV` de `build.py`, puis lancer `python build.py` : head, JSON-LD et sitemap sont générés.
 - **Un seul `<h1>`** par page, puis des `<h2>` / `<h3>` dans l'ordre.
 - **Images** : toujours un `alt` descriptif, `width`/`height`, `loading="lazy"` sauf pour la première image visible. Ne jamais publier une photo de plusieurs Mo : redimensionner à 1600 px max et convertir en AVIF/WebP.
-- **Date** : mettre à jour `dateModified` (JSON-LD), le pied de page et `<lastmod>` du sitemap à chaque modification de contenu.
+- **Date** : modifier `MODIFIED` et `MODIFIED_FR` en haut de `build.py` à chaque mise à jour de contenu (JSON-LD, pied de page, sitemap et cache des fichiers suivent).
 
 ## Après la mise en ligne (indispensable pour le référencement)
 
@@ -48,4 +63,3 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 2. **Bing Webmaster Tools** : importer depuis Search Console (Bing alimente aussi DuckDuckGo, Ecosia, Qwant et ChatGPT Search).
 3. Tester la recette avec le **Test des résultats enrichis** de Google (search.google.com/test/rich-results) et le site avec **PageSpeed Insights** (pagespeed.web.dev).
 4. **Liens entrants** : mettre l'URL du site dans la bio Instagram, et obtenir des liens depuis d'autres sites (site du projet, de l'école, annuaires). C'est le levier le plus puissant pour passer 1er.
-5. Compléter les `À COMPLÉTER` (mentions légales, crédits photos, sources sur la Beauce) : la transparence compte dans l'évaluation de la qualité (E-E-A-T).
