@@ -265,7 +265,7 @@ def graph(slug, meta):
             "datePublished": PUBLISHED, "dateModified": MODIFIED,
             "primaryImageOfPage": {"@type": "ImageObject", "url": BASE + "/assets/img/colzotto-des-champs-16x9.jpg", "width": 1200, "height": 675}}
     if slug == "index":
-        page["about"] = {"@id": BASE + "/recette#recipe"}
+        page["about"] = {"@type": "Recipe", "@id": BASE + "/recette#recipe", "name": "Colzotto des champs", "url": BASE + "/recette"}
     else:
         page["breadcrumb"] = {"@id": u + "#breadcrumb"}
         g.append({"@type": "BreadcrumbList", "@id": u + "#breadcrumb", "itemListElement": [
@@ -281,7 +281,7 @@ def graph(slug, meta):
                   "datePublished": MODIFIED, "dateModified": MODIFIED,
                   "isPartOf": {"@id": u + "#webpage"}, "mainEntityOfPage": {"@id": u + "#webpage"}})
     if slug == "recette":
-        g.append({"@type": "Recipe", "@id": u + "#recipe", "name": "Colzotto des champs",
+        g.append({"@type": "Recipe", "@id": u + "#recipe", "url": u, "inLanguage": "fr-FR", "name": "Colzotto des champs",
                   "description": "Blé crémeux cuit façon risotto, aux champignons, oignons et huile de colza. Recette d’un plat imaginaire inspiré de la Beauce.",
                   "image": [f"{BASE}/assets/img/colzotto-des-champs-{t}.jpg" for t in ("1x1", "4x3", "16x9")],
                   "author": {"@type": "Person", "name": AUTHOR}, "publisher": {"@id": BASE + "/#org"},
@@ -345,6 +345,18 @@ def render_tokens(src, slug, meta):
     if left: raise SystemExit(f"{slug} : balise inconnue {left[0]}")
     return src
 
+def lastmod(slug):
+    """Date de dernière modification réelle de la page (git), pour le sitemap."""
+    import datetime, subprocess
+    src = os.path.join("src", "pages", slug + ".html")
+    try:
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        if git("status", "--porcelain", "--", src):
+            return datetime.date.today().isoformat()
+        return git("log", "-1", "--format=%cs", "--", src) or MODIFIED
+    except (OSError, subprocess.CalledProcessError):
+        return MODIFIED
+
 def write(name, content):
     with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f: f.write(content)
 
@@ -366,7 +378,7 @@ def build():
     for old, new in REDIRECTS.items():
         write(old + ".html", f'''<!DOCTYPE html>
 <html lang="fr-FR"><head><meta charset="utf-8"><title>Page déplacée | {SITE}</title>
-<meta name="robots" content="noindex,follow"><link rel="canonical" href="{url(new)}">
+<link rel="canonical" href="{url(new)}">
 <meta http-equiv="refresh" content="0; url={path(new)}"><script>location.replace("{path(new)}")</script></head>
 <body><p>Cette page a été déplacée : <a href="{path(new)}">{esc(PAGES[new]["label"])}</a>.</p></body></html>
 ''')
@@ -376,7 +388,7 @@ def build():
     for slug, meta in PAGES.items():
         if meta.get("noindex"): continue
         img = f"<image:image><image:loc>{BASE}/assets/img/{images[slug]}.jpg</image:loc></image:image>" if slug in images else ""
-        rows.append(f"<url><loc>{url(slug)}</loc><lastmod>{MODIFIED}</lastmod>{img}</url>")
+        rows.append(f"<url><loc>{url(slug)}</loc><lastmod>{lastmod(slug)}</lastmod>{img}</url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(rows) + "\n</urlset>\n")
     print(f"Site généré : {len(PAGES)} pages, 404, {len(REDIRECTS)} redirections, sitemap.")
 
