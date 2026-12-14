@@ -8,16 +8,21 @@ Usage :  python build.py
   le HTML visible et les données Schema.org restent ainsi toujours identiques.
 Les fichiers .html à la racine sont générés : ne les modifiez pas à la main.
 """
-import html, json, os, re
+import functools, html, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://lecolzottodeschamps.fr"
 SITE = "Le Colzotto des Champs"
-PUBLISHED, MODIFIED, MODIFIED_FR = "2026-11-30", "2026-12-08", "8 décembre 2026"
+PUBLISHED, MODIFIED, MODIFIED_FR = "2026-11-30", "2026-12-14", "14 décembre 2026"
 INSTAGRAM = "https://www.instagram.com/lecolzottodeschamps/"
 AUTHOR = "Bilal Abaybi"
 OG_IMAGE = BASE + "/assets/img/og-colzotto-des-champs.jpg"
 esc = lambda s: html.escape(s, quote=True)
+AUTHOR_NODE = {"@type": "Person", "name": AUTHOR, "url": BASE + "/mentions-legales"}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+def date_fr(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{'1er' if d == 1 else d} {MOIS[m - 1]} {y}"
 
 # --------------------------------------------------------------------------
 # Pages : (fichier, titre <title>, meta description, libellé, navigation)
@@ -29,8 +34,8 @@ PAGES = {
     "decouvrir": dict(title="Qu’est-ce que le colzotto des champs ? Le concept",
                       desc="Qu’est-ce que le colzotto des champs ? Origine du nom, composition, différences avec le risotto, rôle du blé et de l’huile de colza dans cette création fictive.",
                       label="Le concept", prev="index", next="recette"),
-    "recette": dict(title="Recette du colzotto des champs : blé, champignons, colza",
-                    desc="Recette du colzotto des champs pour 4 : blé façon risotto, champignons, oignons et huile de colza. Ingrédients, étapes, minuteur et variantes. Prêt en 40 min.",
+    "recette": dict(title="Colzotto des champs : recette du risotto de blé au colza",
+                    desc="Recette du colzotto des champs pour 4 : risotto de blé précuit, champignons, oignons et huile de colza. Ingrédients, étapes, minuteur et variantes. Prêt en 40 min.",
                     label="La recette", prev="decouvrir", next="beauce"),
     "beauce": dict(title="La Beauce : paysages, blé et colza, sources et inspirations",
                    desc="La Beauce réelle : plateau agricole, champs de blé et de colza, saisons et chiffres sourcés. Ce qui est vrai, et ce qui relève de l’imagination du colzotto.",
@@ -49,7 +54,7 @@ PAGES = {
                            desc="Huile de colza vierge ou raffinée, peut-on la chauffer, quel goût, idées d’utilisation, oméga-3 et conservation : le guide pour bien cuisiner avec.",
                            label="L’huile de colza", prev="risotto-de-ble", next="variantes", guide=True,
                            headline="Cuisiner avec l’huile de colza"),
-    "variantes": dict(title="Colzotto sans gluten, vegan : variantes et substitutions",
+    "variantes": dict(title="Variantes du colzotto : sans gluten, vegan, de saison",
                       desc="Adapter le colzotto : version sans gluten, vegan, sans champignons ou sans vin, idées de saison et restes, avec un tableau des substitutions.",
                       label="Variantes", prev="huile-de-colza", next="faq", guide=True,
                       headline="Variantes et substitutions du colzotto"),
@@ -94,6 +99,7 @@ FAQ = [
         ("Qu’est-ce que le colzotto des champs ?", "Le colzotto des champs est un plat imaginaire de blé crémeux, cuisiné à la manière d’un risotto, avec des champignons, des oignons et de l’huile de colza."),
         ("Le colzotto est-il une véritable spécialité beauceronne ?", "Non. C’est une création fictive, inventée pour un projet pédagogique. Elle s’inspire de la Beauce mais n’appartient à aucune tradition locale."),
         ("D’où vient le nom colzotto ?", "C’est un mot-valise formé de « colza » et « risotto »."),
+        ("Le colzotto, est-ce la même chose que l’orzotto ?", "Non. L’orzotto est un plat italien cuisiné avec de l’orge perlé. Le colzotto des champs est une création imaginaire à base de blé tendre et d’huile de colza, préparée selon la même technique que le risotto."),
         ("Pourquoi utiliser du blé ?", "Le blé remplace le riz et donne une mâche plus marquée. C’est aussi la céréale la plus associée à la Beauce."),
         ("Quel est le lien entre le colzotto et la Beauce ?", "La Beauce est une grande plaine de blé et de colza. Ces deux cultures inspirent le plat, mais il n’en est pas issu historiquement."),
     ]),
@@ -209,6 +215,11 @@ def quiz_html():
             '<div class="quiz" id="quiz" hidden><div class="quiz__top"><span data-quiz-step></span><span data-quiz-score></span></div>'
             '<div class="progress" aria-hidden="true"><span></span></div><div data-quiz-body aria-live="polite"></div></div>')
 
+def byline(slug):
+    d = lastmod(slug)
+    return (f'<p class="byline">Par <a href="/mentions-legales">{esc(AUTHOR)}</a>, créateur du projet'
+            f' · Mis à jour le <time datetime="{d}">{date_fr(d)}</time></p>')
+
 def pager(meta):
     out = []
     if meta.get("prev"):
@@ -253,7 +264,7 @@ def footer():
 def graph(slug, meta):
     u = url(slug)
     g = [
-        {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": SITE, "alternateName": "Colzotto des champs",
+        {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": SITE, "alternateName": ["Colzotto des champs", "Le colzotto", "Colzotto"],
          "description": "Le colzotto des champs : un plat imaginaire de blé crémeux façon risotto, inspiré de la Beauce.",
          "inLanguage": "fr-FR", "publisher": {"@id": BASE + "/#org"}},
         {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
@@ -262,7 +273,7 @@ def graph(slug, meta):
     ]
     page = {"@type": "FAQPage" if slug == "faq" else "WebPage", "@id": u + "#webpage", "url": u, "name": meta["title"],
             "description": meta["desc"], "isPartOf": {"@id": BASE + "/#site"}, "inLanguage": "fr-FR",
-            "datePublished": PUBLISHED, "dateModified": MODIFIED,
+            "datePublished": PUBLISHED, "dateModified": lastmod(slug),
             "primaryImageOfPage": {"@type": "ImageObject", "url": BASE + "/assets/img/colzotto-des-champs-16x9.jpg", "width": 1200, "height": 675}}
     if slug == "index":
         page["about"] = {"@type": "Recipe", "@id": BASE + "/recette#recipe", "name": "Colzotto des champs", "url": BASE + "/recette"}
@@ -277,15 +288,15 @@ def graph(slug, meta):
     if meta.get("guide"):
         g.append({"@type": "Article", "@id": u + "#article", "headline": meta["headline"], "description": meta["desc"],
                   "image": [f"{BASE}/assets/img/{GUIDE_IMAGES[slug]}.jpg"], "inLanguage": "fr-FR",
-                  "author": {"@type": "Person", "name": AUTHOR}, "publisher": {"@id": BASE + "/#org"},
-                  "datePublished": MODIFIED, "dateModified": MODIFIED,
+                  "author": AUTHOR_NODE, "publisher": {"@id": BASE + "/#org"},
+                  "datePublished": PUBLISHED, "dateModified": lastmod(slug),
                   "isPartOf": {"@id": u + "#webpage"}, "mainEntityOfPage": {"@id": u + "#webpage"}})
     if slug == "recette":
-        g.append({"@type": "Recipe", "@id": u + "#recipe", "url": u, "inLanguage": "fr-FR", "name": "Colzotto des champs",
+        g.append({"@type": "Recipe", "@id": u + "#recipe", "url": u, "inLanguage": "fr-FR", "name": "Colzotto des champs", "alternateName": ["Le colzotto", "Colzotto"],
                   "description": "Blé crémeux cuit façon risotto, aux champignons, oignons et huile de colza. Recette d’un plat imaginaire inspiré de la Beauce.",
                   "image": [f"{BASE}/assets/img/colzotto-des-champs-{t}.jpg" for t in ("1x1", "4x3", "16x9")],
-                  "author": {"@type": "Person", "name": AUTHOR}, "publisher": {"@id": BASE + "/#org"},
-                  "datePublished": PUBLISHED, "dateModified": MODIFIED,
+                  "author": AUTHOR_NODE, "publisher": {"@id": BASE + "/#org"},
+                  "datePublished": PUBLISHED, "dateModified": lastmod(slug),
                   "prepTime": "PT15M", "cookTime": "PT25M", "totalTime": "PT40M",
                   "recipeYield": [str(SERVINGS), f"{SERVINGS} personnes"], "recipeCategory": "Plat principal", "recipeCuisine": "Française",
                   "suitableForDiet": "https://schema.org/VegetarianDiet",
@@ -325,7 +336,12 @@ def head(slug, meta):
 <script type="application/ld+json">{graph(slug, meta)}</script>
 </head>'''
 
-SCRIPTS = f'<script src="/assets/consent.js?v={MODIFIED}" defer></script><script src="/assets/site.js?v={MODIFIED}" defer></script>'
+def asset_version(name):
+    """Empreinte du fichier : le cache du navigateur se renouvelle dès qu’il change."""
+    import hashlib
+    with open(os.path.join(ROOT, "assets", name), "rb") as f: return hashlib.sha1(f.read()).hexdigest()[:10]
+
+SCRIPTS = f'<script src="/assets/consent.js?v={asset_version("consent.js")}" defer></script><script src="/assets/site.js?v={asset_version("site.js")}" defer></script>'
 
 def render_tokens(src, slug, meta):
     def img(m):
@@ -336,7 +352,7 @@ def render_tokens(src, slug, meta):
     src = re.sub(r"\{\{img ([^}]*)\}\}", img, src)
     src = re.sub(r"\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}", lambda m: icon(m.group(1), m.group(2) or "i"), src)
     src = re.sub(r"\{\{faq-pick ([^}]*)\}\}", lambda m: faq_pick([q.strip() for q in m.group(1).split("||")]), src)
-    tokens = {"{{breadcrumb}}": breadcrumb(slug) if slug in PAGES and slug != "index" else "", "{{pager}}": pager(meta),
+    tokens = {"{{breadcrumb}}": breadcrumb(slug) if slug in PAGES and slug != "index" else "", "{{pager}}": pager(meta), "{{byline}}": byline(slug) if slug in PAGES else "",
               "{{ingredients}}": ingredients_html(), "{{steps}}": steps_html(), "{{faq}}": faq_html(),
               "{{quiz}}": quiz_html(), "{{servings}}": str(SERVINGS), "{{quiz-count}}": str(len(QUIZ)),
               "{{faq-count}}": str(sum(len(i) for _, i in FAQ))}
@@ -345,6 +361,7 @@ def render_tokens(src, slug, meta):
     if left: raise SystemExit(f"{slug} : balise inconnue {left[0]}")
     return src
 
+@functools.lru_cache(maxsize=None)
 def lastmod(slug):
     """Date de dernière modification réelle de la page (git), pour le sitemap."""
     import datetime, subprocess

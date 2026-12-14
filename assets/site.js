@@ -138,7 +138,7 @@
     quiz.hidden = false;
     var icon = function (n) { return '<svg class="i" aria-hidden="true"><use href="/assets/icons.svg#' + n + '"/></svg>'; };
     var render = function () {
-      bar.style.width = (i / items.length * 100) + '%';
+      bar.style.transform = 'scaleX(' + (i / items.length) + ')';
       score.textContent = 'Score : ' + pts;
       if (i >= items.length) {
         step.textContent = 'Terminé';
@@ -161,7 +161,7 @@
             x.disabled = true;
             if (x.dataset.v === it.a) x.classList.add('is-right'); else if (x === b) x.classList.add('is-wrong'); else x.classList.add('is-faded');
           });
-          bar.style.width = ((i + 1) / items.length * 100) + '%';
+          bar.style.transform = 'scaleX(' + ((i + 1) / items.length) + ')';
           $('.quiz__feedback', body).innerHTML = '<div class="notice ' + (ok ? 'is-right' : 'is-wrong') + '">' + icon(ok ? 'check' : 'info') + '<p><strong>' + (ok ? 'Bonne réponse.' : 'Pas tout à fait.') + '</strong> ' + it.ex + '</p></div>' +
             '<button class="btn" type="button" data-next>' + (i + 1 < items.length ? 'Question suivante' : 'Voir mon score') + ' ' + icon('arrow-right') + '</button>';
           var next = $('[data-next]', body); next.focus();
