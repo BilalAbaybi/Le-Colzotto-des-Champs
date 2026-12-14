@@ -47,7 +47,7 @@ Sans domaine personnalisé, supprimez `CNAME` et remplacez `https://lecolzottode
 | `sitemap.xml`, `robots.txt` | Pour les moteurs de recherche |
 | `llms.txt` | Résumé du site pour les assistants IA |
 | `indexnow.py`, `<clé>.txt` | IndexNow : après une publication, `python indexnow.py` prévient Bing et Yandex des pages modifiées du jour (`--all` pour tout envoyer). Le fichier de clé doit rester en ligne |
-| `google*.html`, `yandex_*.html` | Fichiers de validation Search Console et Yandex Webmaster : ne pas supprimer |
+| `yandex_*.html` | Fichier de validation Yandex Webmaster : ne pas supprimer |
 | `404.html` | Page d'erreur (servie automatiquement par GitHub Pages) |
 | `.nojekyll` | Désactive Jekyll : déploiement plus rapide, fichiers servis tels quels |
 | `favicon.ico`, `favicon-96.png`, `apple-touch-icon.png`, `site.webmanifest` | Icônes (tirées du logo) et appli installable |
